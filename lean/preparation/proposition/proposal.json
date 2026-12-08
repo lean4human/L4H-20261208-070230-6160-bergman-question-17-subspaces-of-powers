@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "an algebraically closed field and let $R$ be a finite-dimensional nilpotent commutative associative $F$-algebra",
+      "id": "field-and-algebra",
+      "lean_fragment": "∀ (F : Type*) [Field F] [IsAlgClosed F]\n    (R : Type*) [NonUnitalCommRing R] [Module F R]\n    [IsScalarTower F R R] [SMulCommClass F R R] [FiniteDimensional F R]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means that there is an integer $m\\ge 1$ such that $r_1\\cdots r_m=0$ for every choice of $r_1,\\ldots,r_m\\in R$.",
+      "id": "common-nilpotence",
+      "lean_fragment": "(∃ k : ℕ, ∀ factors : Fin (k + 1) → R,\n      BergmanQuestion17.positiveProduct k factors = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $W$ be an $F$-linear subspace of $R$",
+      "id": "subspace-and-positive-exponent",
+      "lean_fragment": "∀ (W : Submodule F R) (n : ℕ), 0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $w\\in W$ there is an $x\\in R$ with $w=x^n$",
+      "id": "elementwise-powers",
+      "lean_fragment": "(∀ w ∈ W, ∃ x : R, BergmanQuestion17.positiveProduct (n - 1) (fun _ => x) = w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_F R\\ge n\\,\\dim_F W",
+      "id": "dimension-bound",
+      "lean_fragment": "n * Module.finrank F W ≤ Module.finrank F R",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef5fc290827729b5128ae5164fb991c2f6772b4e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the affirmative answer to Question 17 with a common positive nilpotence length, pointwise roots and finite dimension over the base field.",
+      "credit": "George M. Bergman posed Question 17 in arXiv:1206.0326v1 on 1 June 2012. The same wording appears in v2 dated 2 January 2013 and the author’s final typeset copy. The publication is Contemporary Mathematics 609 (2014), pages 1–17, DOI 10.1090/conm/609/12101. Bergman proves the one-variable truncated polynomial case in the next paragraph. N. H. Eggert proposed the motivating Frobenius-image conjecture.",
+      "motivation": "Bergman asks how large a vector subspace of a finite-dimensional nilpotent algebra can be when each of its elements is an n-th power.",
+      "statement": "Let $F$ be an algebraically closed field and let $R$ be a finite-dimensional nilpotent commutative associative $F$-algebra. Let $W$ be an $F$-linear subspace of $R$ and let $n\\ge 1$ be an integer. Suppose that for each $w\\in W$ there is an $x\\in R$ with $w=x^n$. Must the following inequality always hold?\n$$\n\\dim_F R\\ge n\\,\\dim_F W\n$$",
+      "title": "Bergman’s Question 17 on subspaces of powers in nilpotent algebras"
+    },
+    "zh": {
+      "contribution": "Lean 用共同的正整数幂零长度、逐元素的根和基域上的有限维数陈述原第 17 问的肯定命题。",
+      "credit": "George M. Bergman 于 2012 年 6 月 1 日在 arXiv:1206.0326v1 提出第 17 问。2013 年 1 月 2 日的 v2 与作者排印稿保留同一题面。期刊坐标为 Contemporary Mathematics 609（2014），第 1–17 页，DOI 10.1090/conm/609/12101。Bergman 在题后的段落证明了单变量截断多项式代数的情形。背景中的 Frobenius 像猜想由 N. H. Eggert 提出。",
+      "motivation": "Bergman 询问有限维幂零代数中，逐元素都有 n 次根的线性子空间能有多大。",
+      "statement": "设 $F$ 是代数闭域，$R$ 是有限维幂零交换结合 $F$-代数，$W$ 是 $R$ 的 $F$-线性子空间。给定整数 $n\\ge 1$，假设对每个 $w\\in W$，都有某个 $x\\in R$ 使 $w=x^n$。下列不等式是否总成立？\n$$\n\\dim_F R\\ge n\\,\\dim_F W\n$$",
+      "title": "Bergman 第 17 问（幂零代数中由同次幂组成的子空间）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-070230-6160-bergman-question-17-subspaces-of-powers",
+  "review_scope": {
+    "boundary_cases": "The zero subspace always has pointwise roots and dimension zero. At exponent one every element supplies its own root and the bound is the subspace dimension inequality.",
+    "correspondence": {
+      "conclusion": "The dimension of R over F is at least n times the dimension of W over F.",
+      "correspondence": "All mixed products vanish at a fixed length exactly when their span is zero. Repeating x in the product of length n gives x to the n-th power. Submodule and finrank give the subspace and ordinary finite dimensions in the paper.",
+      "definitions": "NonUnitalCommRing with the module and scalar compatibility classes gives an associative commutative F-algebra. positiveProduct at index k gives the product of k+1 factors.",
+      "hypotheses": "F is algebraically closed, R is finite-dimensional and nilpotent, W is a vector subspace, and n is positive with an n-th root in R for every element of W.",
+      "reviewer": "site-review-FRTz1KyRENybXDsma-mkj8pL1O7dmcUR3s2_T-3hlrY",
+      "scope": "The frozen assertion is the original Question 17 for every algebraically closed field and positive exponent. At n equal to the characteristic prime it includes the Frobenius-image assertion over algebraically closed fields. The written truncation proof covers a specified ambient algebra.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, section 4, Question 17, page 7, https://arxiv.org/html/1206.0326v2#Thmtheorem17. The definition of nilpotence is on page 1 and the algebra and dimension conventions are in Conventions 2 on page 2."
+    },
+    "dependencies": "Conventions 2 and Question 17 fix the mathematical interpretation. The frozen Lean target imports the Mathlib algebraic-closure and finite-dimensional modules and elaborates independently with the pinned environment.",
+    "domains": "The scalar and algebra carrier types have independent universes. The algebra need not have a unit and there is no restriction on the characteristic.",
+    "nonvacuity": "Over an algebraically closed field the ideal generated by x in F[x] modulo x cubed has dimension two. The line generated by x squared consists of squares and gives equality at exponent two.",
+    "preparer": "site-publication-ef5fc290827729b5128ae5164fb991c2f6772b4e",
+    "reviewer": "site-review-FRTz1KyRENybXDsma-mkj8pL1O7dmcUR3s2_T-3hlrY",
+    "source_sha256": "13a3a7bd3aea5f8d93e38fb419f9553d81f549a3d400b884607fc55fe2100023",
+    "target_digest": "9fee8bf64771e1e0709c9d0210984015048af7491b638161ea7c5f661925aada"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, Question 17, p. 7. Conventions 2 on p. 2 give the algebra and dimension conventions.",
+    "path": "README.md",
+    "prior_credit": "Bergman poses Question 17 and proves the bound for the nonunital one-variable truncated polynomial algebra in the following paragraph. The motivating positive-characteristic conjecture is due to N. H. Eggert. Bergman’s §6 credits Bernhard Amberg and Lev Kazarin for related results over arbitrary fields and surveys separate special cases of the Frobenius-image inequality.",
+    "revision": "ef5fc290827729b5128ae5164fb991c2f6772b4e",
+    "sha256": "13a3a7bd3aea5f8d93e38fb419f9553d81f549a3d400b884607fc55fe2100023"
+  },
+  "source_digest": "13a3a7bd3aea5f8d93e38fb419f9553d81f549a3d400b884607fc55fe2100023",
+  "sources": {
+    "README.md": {
+      "sha256": "13a3a7bd3aea5f8d93e38fb419f9553d81f549a3d400b884607fc55fe2100023"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.IsAlgClosed.Basic\nimport Mathlib.LinearAlgebra.FiniteDimensional.Basic\n\n/-- A product of `k + 1` factors, formed without a multiplicative identity. -/\ndef BergmanQuestion17.positiveProduct {R : Type*} [Mul R] :\n    (k : ℕ) → (Fin (k + 1) → R) → R\n  | 0, factors => factors 0\n  | k + 1, factors => factors 0 * BergmanQuestion17.positiveProduct k (fun i => factors i.succ)\n\n/-- Bergman's Question 17 in *Thoughts on Eggert's Conjecture*. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [IsAlgClosed F]\n    (R : Type*) [NonUnitalCommRing R] [Module F R]\n    [IsScalarTower F R R] [SMulCommClass F R R] [FiniteDimensional F R],\n    (∃ k : ℕ, ∀ factors : Fin (k + 1) → R,\n      BergmanQuestion17.positiveProduct k factors = 0) →\n    ∀ (W : Submodule F R) (n : ℕ), 0 < n →\n      (∀ w ∈ W, ∃ x : R, BergmanQuestion17.positiveProduct (n - 1) (fun _ => x) = w) →\n      n * Module.finrank F W ≤ Module.finrank F R\n",
+    "state": "preparing",
+    "target_digest": "9fee8bf64771e1e0709c9d0210984015048af7491b638161ea7c5f661925aada"
+  },
+  "target_id": "proposition"
+}

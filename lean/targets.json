@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-070230-6160-bergman-question-17-subspaces-of-powers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F$ be an algebraically closed field and let $R$ be a finite-dimensional nilpotent commutative associative $F$-algebra. Let $W$ be an $F$-linear subspace of $R$ and let $n\\ge 1$ be an integer. Suppose that for each $w\\in W$ there is an $x\\in R$ with $w=x^n$. Must the following inequality always hold?\n$$\n\\dim_F R\\ge n\\,\\dim_F W\n$$",
+          "title": "Bergman’s Question 17 on subspaces of powers in nilpotent algebras",
+          "value": "The proposed bound measures how large a linear subspace inside the image of a power map can be. In characteristic $p$, taking $n=p$ and $W$ equal to the Frobenius image recovers Eggert’s dimension bound over algebraically closed fields."
+        },
+        "zh": {
+          "statement": "设 $F$ 是代数闭域，$R$ 是有限维幂零交换结合 $F$-代数，$W$ 是 $R$ 的 $F$-线性子空间。给定整数 $n\\ge 1$，假设对每个 $w\\in W$，都有某个 $x\\in R$ 使 $w=x^n$。下列不等式是否总成立？\n$$\n\\dim_F R\\ge n\\,\\dim_F W\n$$",
+          "title": "Bergman 第 17 问（幂零代数中由同次幂组成的子空间）",
+          "value": "这个不等式用指数约束幂映射的像中所含线性子空间的维数。在特征 $p$ 时，取 $n=p$，并令 $W$ 为 Frobenius 映射的像，就得到 Eggert 猜想在代数闭域上的维数不等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, Question 17, p. 7. Conventions 2 on p. 2 give the algebra and dimension conventions.",
+        "path": "README.md",
+        "prior_credit": "Bergman poses Question 17 and proves the bound for the nonunital one-variable truncated polynomial algebra in the following paragraph. The motivating positive-characteristic conjecture is due to N. H. Eggert. Bergman’s §6 credits Bernhard Amberg and Lev Kazarin for related results over arbitrary fields and surveys separate special cases of the Frobenius-image inequality.",
+        "revision": "ef5fc290827729b5128ae5164fb991c2f6772b4e",
+        "sha256": "13a3a7bd3aea5f8d93e38fb419f9553d81f549a3d400b884607fc55fe2100023"
+      },
+      "state": "preparing",
+      "target_digest": "9fee8bf64771e1e0709c9d0210984015048af7491b638161ea7c5f661925aada"
+    }
+  }
 }
